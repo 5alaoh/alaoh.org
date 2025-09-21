@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一般社団法人ALA One Health研究機構</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #059669 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #059669;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #059669;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .news-item {
+            border-left: 4px solid #059669;
+            transition: all 0.3s ease;
+        }
+        
+        .news-item:hover {
+            background-color: #f0fdf4;
+            border-left-color: #1e40af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- ロゴ -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <img src="https://drive.google.com/uc?export=download&id=1kclC_iUcwW4ANgVX0V7x1DE9oqciVPIb" alt="ALA One Health研究機構ロゴ" class="w-12 h-12 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-green-600 rounded-lg flex items-center justify-center" style="display: none;">
+                            <span class="text-white font-bold text-lg">ALA</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">一般社団法人</p>
+                        <h1 class="text-xl font-bold text-gray-800">国際ALA One Health研究機構</h1>
+                    </div>
+                </div>
+                
+                <!-- デスクトップメニュー -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 font-medium">ホーム</a>
+                    <a href="#ala-info" class="nav-link text-gray-700 font-medium">5-ALAとは</a>
+                    <a href="#about" class="nav-link text-gray-700 font-medium">組織概要</a>
+                    <a href="#news" class="nav-link text-gray-700 font-medium">ニュース</a>
+                    <a href="#members" class="nav-link text-gray-700 font-medium">会員専用</a>
+                    <a href="#contact" class="nav-link text-gray-700 font-medium">お問い合わせ</a>
+                </div>
+                
+                <!-- モバイルメニューボタン -->
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <div class="w-6 h-0.5 bg-gray-600 mb-1"></div>
+                    <div class="w-6 h-0.5 bg-gray-600 mb-1"></div>
+                    <div class="w-6 h-0.5 bg-gray-600"></div>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="mobile-menu md:hidden fixed top-0 left-0 w-full h-full bg-white z-40">
+            <div class="p-4">
+                <button id="close-menu" class="float-right text-2xl">&times;</button>
+                <div class="clear-both pt-8 space-y-4">
+                    <a href="#home" class="block py-3 text-lg font-medium text-gray-700 border-b">ホーム</a>
+                    <a href="#ala-info" class="block py-3 text-lg font-medium text-gray-700 border-b">5-ALAとは</a>
+                    <a href="#about" class="block py-3 text-lg font-medium text-gray-700 border-b">組織概要</a>
+                    <a href="#news" class="block py-3 text-lg font-medium text-gray-700 border-b">ニュース</a>
+                    <a href="#members" class="block py-3 text-lg font-medium text-gray-700 border-b">会員専用</a>
+                    <a href="#contact" class="block py-3 text-lg font-medium text-gray-700 border-b">お問い合わせ</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="pt-20">
+        <!-- ヒーローセクション -->
+        <section id="home" class="hero-gradient text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <div class="fade-in">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6">5-ALA</h2>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">生命の源となるアミノ酸で健康を支える</p>
+                    <p class="text-lg mb-12 max-w-3xl mx-auto opacity-80">
+                        一般社団法人国際ALA One Health研究機構は、5-アミノレブリン酸（5-ALA）の研究を通じて、
+                        人と動物、そして環境の健康を統合的に捉え、持続可能な社会の実現に向けた研究と実践を行っています。
+                    </p>
+                    <div class="space-x-4">
+                        <a href="#about" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">詳しく見る</a>
+                        <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300">お問い合わせ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-ALAとは -->
+        <section id="ala-info" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">5-ALAとは</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-green-600 mx-auto"></div>
+                </div>
+                
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">5-アミノレブリン酸（5-ALA）</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <p class="text-lg">5-ALAは、すべての生物の細胞内に存在する天然のアミノ酸です。生命活動に欠かせないヘムやクロロフィルの原料となる重要な物質で、「生命の源」とも呼ばれています。</p>
+                                <p>人間の体内では、主にミトコンドリア内で合成され、エネルギー産生に重要な役割を果たしています。加齢とともに体内での5-ALA産生能力は低下するため、外部からの補給が注目されています。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-50 to-green-50 p-8 rounded-lg">
+                            <h4 class="text-xl font-bold text-gray-800 mb-6">5-ALAの主な特徴</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mt-1">
+                                        <span class="text-white text-xs">⚡</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">エネルギー産生</p>
+                                        <p class="text-gray-600 text-sm">ミトコンドリアでのATP産生を促進</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center mt-1">
+                                        <span class="text-white text-xs">🌱</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">天然由来</p>
+                                        <p class="text-gray-600 text-sm">すべての生物に存在する天然アミノ酸</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mt-1">
+                                        <span class="text-white text-xs">🔬</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">多様な応用</p>
+                                        <p class="text-gray-600 text-sm">医療・農業・環境分野での活用</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="card-hover bg-blue-50 p-6 rounded-lg text-center">
+                            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-2xl">🏥</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">医療分野</h4>
+                            <p class="text-gray-600 text-sm">がん診断・治療、代謝改善、免疫機能向上などの研究が進んでいます</p>
+                        </div>
+                        
+                        <div class="card-hover bg-green-50 p-6 rounded-lg text-center">
+                            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-2xl">🌾</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">農業分野</h4>
+                            <p class="text-gray-600 text-sm">植物の成長促進、収量向上、病害虫抵抗性の向上に効果があります</p>
+                        </div>
+                        
+                        <div class="card-hover bg-purple-50 p-6 rounded-lg text-center">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-2xl">🌍</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">環境分野</h4>
+                            <p class="text-gray-600 text-sm">環境浄化、持続可能な農業の実現に向けた研究が行われています</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 組織概要セクション -->
+        <section id="about" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">組織概要</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-green-600 mx-auto"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">事業目的</h3>
+                        <div class="space-y-4 text-gray-600">
+                            <p>当法人は、人と動物の健康及び福祉の向上並びに環境の保全を統合的に捉えるワンヘルス（One Health）の理念に基づき、以下の事業を行います：</p>
+                            <ul class="list-disc list-inside space-y-2 ml-4">
+                                <li>人と動物の健康に関する調査研究</li>
+                                <li>環境保全に関する調査研究</li>
+                                <li>ワンヘルスに関する教育・啓発活動</li>
+                                <li>関連する学術会議・セミナーの開催</li>
+                                <li>その他、当法人の目的を達成するために必要な事業</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">基本情報</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">👤</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">代表理事</p>
+                                    <p class="text-gray-600">畑 宏芳</p>
+                                    <p class="text-gray-600">鈴木 鑑</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">📍</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">所在地</p>
+                                    <p class="text-gray-600">東京都千代田区麹町六丁目2番6号<br>PMO麹町8階</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✉️</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">お問い合わせ</p>
+                                    <p class="text-gray-600">info@alaoh.org</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ニュースセクション -->
+        <section id="news" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">ニュース・お知らせ</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-green-600 mx-auto"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <article class="news-item bg-white p-6 rounded-lg shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                            <span class="text-sm text-gray-500 mb-2 md:mb-0">2025.09.22</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium w-fit">お知らせ</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">ウェブサイトを開設いたしました</h3>
+                        <p class="text-gray-600">一般社団法人国際ALA One Health研究機構の公式ウェブサイトを開設いたしました。今後、活動報告や最新情報を随時更新してまいります。</p>
+                    </article>
+                    
+                    <article class="news-item bg-white p-6 rounded-lg shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                            <span class="text-sm text-gray-500 mb-2 md:mb-0">2025.08.27</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium w-fit">設立</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">一般社団法人国際ALA One Health研究機構設立</h3>
+                        <p class="text-gray-600">人・動物・環境の健康を統合的に考えるOne Healthの理念のもと、当法人を設立いたしました。</p>
+                    </article>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-flex items-center text-blue-600 font-semibold hover:text-blue-800 transition duration-300">
+                        すべてのニュースを見る
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 会員専用ページセクション -->
+        <section id="members" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">会員専用ページ</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-green-600 mx-auto"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="card-hover bg-gray-50 p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-purple-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">🔐</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">会員ログイン</h3>
+                        <p class="text-gray-600 text-sm mb-4">会員限定の研究資料や交流の場にアクセス</p>
+                        <span class="text-orange-600 text-sm font-medium">準備中</span>
+                    </div>
+                    
+                    <div class="card-hover bg-gray-50 p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">アラペディア</h3>
+                        <p class="text-gray-600 text-sm mb-4">5-ALAに関する情報を体系的にまとめた知識ベース</p>
+                        <span class="text-orange-600 text-sm font-medium">準備中</span>
+                    </div>
+                    
+                    <div class="card-hover bg-gray-50 p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-600 to-green-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">🏥</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">症例報告</h3>
+                        <p class="text-gray-600 text-sm mb-4">研究に役立つ症例情報の投稿・共有プラットフォーム</p>
+                        <span class="text-orange-600 text-sm font-medium">準備中</span>
+                    </div>
+                    
+                    <div class="card-hover bg-gray-50 p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">🛒</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">会員向け5-ALAショップ</h3>
+                        <p class="text-gray-600 text-sm mb-4">会員限定の5-ALA関連のサプリや物品の販売サービス</p>
+                        <span class="text-orange-600 text-sm font-medium">準備中</span>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-16">
+                    <div class="bg-gradient-to-br from-blue-50 to-green-50 p-8 rounded-lg max-w-2xl mx-auto">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">はじめての方へ</h3>
+                        <p class="text-gray-600 mb-6">当機構の会員になると、専門的な研究資料へのアクセス、症例報告の投稿・閲覧、会員限定ショップでの購入など、様々なサービスをご利用いただけます。</p>
+                        <a href="#" class="bg-gradient-to-r from-blue-600 to-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-green-700 transition duration-300 inline-block">
+                            個人／法人会員登録のご案内
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- お問い合わせセクション -->
+        <section id="contact" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">お問い合わせ</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-green-600 mx-auto"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                    <!-- 連絡先情報 -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-8">連絡先情報</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xl">📍</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">所在地</h4>
+                                    <p class="text-gray-600">
+                                        〒102-0083<br>
+                                        東京都千代田区麹町六丁目2番6号<br>
+                                        PMO麹町8階
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xl">✉️</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">メールアドレス</h4>
+                                    <p class="text-gray-600">info@alaoh.org</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xl">🌐</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">ウェブサイト</h4>
+                                    <p class="text-gray-600">alaoh.org</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- お問い合わせフォーム -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-8">お問い合わせフォーム</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">お名前 *</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">メールアドレス *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">件名 *</label>
+                                <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">メッセージ *</label>
+                                <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-green-700 transition duration-300">
+                                送信する
+                            </button>
+                        </form>
+                        
+                        <div id="form-message" class="mt-4 p-4 rounded-lg hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 flex items-center justify-center">
+                            <img src="https://drive.google.com/uc?export=download&id=1kclC_iUcwW4ANgVX0V7x1DE9oqciVPIb" alt="ALA One Health研究機構ロゴ" class="w-10 h-10 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-600 rounded-lg flex items-center justify-center" style="display: none;">
+                                <span class="text-white font-bold">ALA</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">一般社団法人</p>
+                            <h3 class="font-bold">国際ALA One Health研究機構</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        人・動物・環境の健康を統合的に考え、持続可能な社会の実現を目指します。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">クイックリンク</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">ホーム</a></li>
+                        <li><a href="#ala-info" class="text-gray-400 hover:text-white transition duration-300">5-ALAとは</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">組織概要</a></li>
+                        <li><a href="#news" class="text-gray-400 hover:text-white transition duration-300">ニュース</a></li>
+                        <li><a href="#members" class="text-gray-400 hover:text-white transition duration-300">会員専用</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">連絡先</h4>
+                    <div class="text-sm text-gray-400 space-y-2">
+                        <p>東京都千代田区麹町六丁目2番6号<br>PMO麹町8階</p>
+                        <p>info@alaoh.org</p>
+                        <p>alaoh.org</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 一般社団法人国際ALA One Health研究機構. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューの制御
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // メニューリンクをクリックしたときにメニューを閉じる
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = 80;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // お問い合わせフォームの処理
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('form-message');
+            const formData = new FormData(this);
+            
+            // フォームデータを取得
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            // 簡単なバリデーション
+            if (!name || !email || !subject || !message) {
+                formMessage.className = 'mt-4 p-4 rounded-lg bg-red-100 text-red-700';
+                formMessage.textContent = 'すべての必須項目を入力してください。';
+                formMessage.classList.remove('hidden');
+                return;
+            }
+            
+            // 成功メッセージを表示
+            formMessage.className = 'mt-4 p-4 rounded-lg bg-green-100 text-green-700';
+            formMessage.textContent = 'お問い合わせを受け付けました。後日、担当者よりご連絡いたします。';
+            formMessage.classList.remove('hidden');
+            
+            // フォームをリセット
+            this.reset();
+            
+            // 実際の実装では、ここでサーバーにデータを送信します
+            console.log('フォームデータ:', { name, email, subject, message });
+        });
+
+        // スクロール時のヘッダー効果
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+
+        // フェードインアニメーションの制御
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // 観察対象の要素を追加
+        document.querySelectorAll('section > div').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9828f81b5769e082',t:'MTc1ODQ1MTQ4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
